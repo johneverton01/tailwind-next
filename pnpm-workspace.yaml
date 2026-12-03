@@ -3,3 +3,6 @@ allowBuilds:
   core-js-pure: false
   esbuild: false
   sharp: false
+
+overrides:
+  webpack: 5.97.1
