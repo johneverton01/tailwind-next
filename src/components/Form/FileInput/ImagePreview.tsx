@@ -14,8 +14,8 @@ export function ImagePreview() {
 
   if (previewURL === null) {
     return (
-      <div className='bg-violet-50 flex items-center justify-center rounded-full w-16 h-16 '>
-          <User className='w-8 h-8 text-violet-500' />
+      <div className='bg-violet-50 dark:bg-violet-500/10 flex items-center justify-center rounded-full w-16 h-16 '>
+          <User className='w-8 h-8 text-violet-500 dark:text-violet-300' />
       </div>
     ) 
   } else {

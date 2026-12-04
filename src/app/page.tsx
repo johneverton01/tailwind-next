@@ -11,13 +11,13 @@ import { Button } from '@/components/Button'
 export default function Home() {
 	return (
 		<>
-			<h1 className='text-3xl font-medium text-zinc-900 fle'>Settings</h1>
+			<h1 className='text-3xl font-medium text-zinc-900 dark:text-zinc-100'>Settings</h1>
 			<SettingsTabs />
 			<div className='mt-6 flex flex-col'>
-				<div className='flex justify-between items-center pb-5 border-b border-zinc-200'>
+				<div className='flex flex-col lg:flex-row justify-between gap-4 lg:items-center pb-5 border-b border-zinc-200 dark:border-zinc-700'>
 					<div className='space-y-1'>
-						<h2 className='text-lg font-medium text-zinc-900'>Personal info</h2>
-						<span className='text-sm text-zinc-500'>
+						<h2 className='text-lg font-medium text-zinc-900 dark:text-zinc-100'>Personal info</h2>
+						<span className='text-sm text-zinc-500 dark:text-zinc-400'>
 							Update your photo and personal details here.
 						</span>
 					</div>
@@ -39,16 +39,16 @@ export default function Home() {
 				<form
 					id='settings'
 					action=''
-					className='mt-6 flex flex-col w-full gap-5 divide-y divide-zinc-200'
+					className='mt-6 flex flex-col w-full gap-5 divide-y divide-zinc-200 dark:divide-zinc-700'
 				>
-					<div className='grid grid-cols-form gap-3'>
+					<div className='flex flex-col lg:grid lg:grid-cols-form gap-3'>
 						<label
 							htmlFor='firsName'
-							className='text-sm font-medium text-zinc-700'
+							className='text-sm font-medium text-zinc-700 dark:text-zinc-300'
 						>
 							Name
 						</label>
-						<div className='grid gap-6 grid-cols-2'>
+						<div className='flex flex-col lg:grid gap-6 lg:grid-cols-2'>
 							<Input.Root>
 								<Input.Control
 									placeholder='First name'
@@ -56,6 +56,14 @@ export default function Home() {
 									defaultValue='John'
 								/>
 							</Input.Root>
+
+						<div className='flex flex-col gap-3 lg:block'>
+								<label
+							htmlFor='lastName'
+							className='text-sm font-medium text-zinc-700 dark:text-zinc-300 lg:sr-only'
+						>
+							Last Name
+						</label>
 							<Input.Root>
 								<Input.Control
 									placeholder='Last name'
@@ -64,12 +72,13 @@ export default function Home() {
 								/>
 							</Input.Root>
 						</div>
+						</div>
 					</div>
 
-					<div className='grid grid-cols-form gap-3 pt-5'>
+					<div className='flex flex-col lg:grid lg:grid-cols-form gap-3 pt-5'>
 						<label
 							htmlFor='email'
-							className='text-sm font-medium text-zinc-700'
+							className='text-sm font-medium text-zinc-700 dark:text-zinc-300'
 						>
 							Email
 						</label>
@@ -86,25 +95,25 @@ export default function Home() {
 						</Input.Root>
 					</div>
 
-					<div className='grid grid-cols-form gap-3 pt-5'>
+					<div className='flex flex-col lg:grid lg:grid-cols-form gap-3 pt-5'>
 						<label
 							htmlFor='email'
-							className='text-sm font-medium text-zinc-700'
+							className='text-sm font-medium text-zinc-700 dark:text-zinc-300'
 						>
 							Your photo
 							<span className='text-sm font-normal text-zinc-500 block mt-0.5'>
 								This will be displayed on your profile.
 							</span>
 						</label>
-							<FileInput.Root className="flex items-start gap-5">
+							<FileInput.Root className="flex flex-col gap-5 lg:flex-row lg:items-start">
 								<FileInput.ImagePreview />
 								<FileInput.Trigger />
 								<FileInput.Control />
 							</FileInput.Root>
 					</div>
 
-					<div className='grid grid-cols-form gap-3 pt-5'>
-						<label htmlFor='role' className='text-sm font-medium text-zinc-700'>
+					<div className='flex flex-col lg:grid lg:grid-cols-form gap-3 pt-5'>
+						<label htmlFor='role' className='text-sm font-medium text-zinc-700 dark:text-zinc-300'>
 							Role
 						</label>
 						<Input.Root>
@@ -112,10 +121,10 @@ export default function Home() {
 						</Input.Root>
 					</div>
 
-					<div className='grid grid-cols-form gap-3 pt-5'>
+					<div className='flex flex-col lg:grid lg:grid-cols-form gap-3 pt-5'>
 						<label
 							htmlFor='country'
-							className='text-sm font-medium text-zinc-700'
+							className='text-sm font-medium text-zinc-700 dark:text-zinc-300'
 						>
 							Country
 						</label>
@@ -125,10 +134,10 @@ export default function Home() {
 						</Select>
 					</div>
 
-					<div className='grid grid-cols-form gap-3 pt-5'>
+					<div className='flex flex-col lg:grid lg:grid-cols-form gap-3 pt-5'>
 						<label
 							htmlFor='timeZone'
-							className='text-sm font-medium text-zinc-700'
+							className='text-sm font-medium text-zinc-700 dark:text-zinc-300'
 						>
 							TimeZone
 						</label>
@@ -138,15 +147,15 @@ export default function Home() {
 						</Select>
 					</div>
 
-					<div className='grid grid-cols-form gap-3 pt-5'>
-						<label htmlFor='bio' className='text-sm font-medium text-zinc-700'>
+					<div className='flex flex-col lg:grid lg:grid-cols-form gap-3 pt-5'>
+						<label htmlFor='bio' className='text-sm font-medium text-zinc-700 dark:text-zinc-300'>
 							Bio
 							<span className='text-sm font-normal text-zinc-500 block mt-0.5'>
 								Write a short introduction.
 							</span>
 						</label>
 						<div className='space-y-3'>
-							<div className='grid grid-cols-2 gap-3'>
+							<div className=' flex flex-col lg:grid lg:grid-cols-2 gap-3'>
 								<Select placeholder='' defaultValue='normal'>
 									<SelectItem value="normal" defaultChecked text='Normal Text' />
 									<SelectItem value="md" defaultChecked text='Markdown' />
@@ -192,10 +201,10 @@ export default function Home() {
 						</div>
 					</div>
 
-					<div className='grid grid-cols-form gap-3 pt-5'>
+					<div className='flex flex-col lg:grid lg:grid-cols-form gap-3 pt-5'>
 						<label
 							htmlFor='projects'
-							className='text-sm font-medium text-zinc-700'
+							className='text-sm font-medium text-zinc-700 dark:text-zinc-300'
 						>
 							Portfolio projects
 							<span className='text-sm font-normal text-zinc-500 block mt-0.5'>
