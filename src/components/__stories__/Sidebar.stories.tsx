@@ -21,3 +21,16 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+
+export const Dark: Story = {
+	parameters: { themes: { themeOverride: 'dark' } },
+}
+
+export const MobileOpen: Story = {
+	parameters: { viewport: { defaultViewport: 'mobile1' } },
+	play: async ({ canvasElement }) => {
+		const menu = canvasElement.querySelector('.lucide-menu')
+			?.parentElement as HTMLElement | null
+		menu?.click()
+	},
+}

@@ -14,7 +14,7 @@ export function UsedSpaceWidget() {
 					<span className='text-sm/5 font-medium text-violet-700 dark:text-zinc-100'>
 						Used space
 					</span>
-					<p className='text-sm/5 text-violet-500. dark:text-zinc-400'>
+					<p className='text-sm/5 text-violet-500 dark:text-zinc-400'>
 						Your team has used 80% of your available space. Need more?
 					</p>
 				</div>

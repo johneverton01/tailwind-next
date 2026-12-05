@@ -41,3 +41,21 @@ export const Ghost: Story = {
 export const Disabled: Story = {
 	args: { disabled: true },
 }
+
+export const DarkPrimary: Story = {
+	args: { variant: 'primary' },
+	parameters: { themes: { themeOverride: 'dark' } },
+}
+
+export const DarkOutline: Story = {
+	args: { variant: 'outline', children: 'Cancel' },
+	parameters: { themes: { themeOverride: 'dark' } },
+}
+
+export const DarkGhost: Story = {
+	args: {
+		variant: 'ghost',
+		children: <LogOut className='h-5 w-5' />,
+	},
+	parameters: { themes: { themeOverride: 'dark' } },
+}

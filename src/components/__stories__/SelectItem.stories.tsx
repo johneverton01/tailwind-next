@@ -35,3 +35,7 @@ export const Selected: Story = {}
 export const NotSelected: Story = {
 	args: { value: 'us', text: 'United States' },
 }
+
+export const DarkSelected: Story = {
+	parameters: { themes: { themeOverride: 'dark' } },
+}

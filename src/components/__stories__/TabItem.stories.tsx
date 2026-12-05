@@ -28,3 +28,8 @@ export const Default: Story = {}
 export const Selected: Story = {
 	args: { isSelected: true },
 }
+
+export const DarkSelected: Story = {
+	args: { isSelected: true },
+	parameters: { themes: { themeOverride: 'dark' } },
+}

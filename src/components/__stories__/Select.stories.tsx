@@ -49,3 +49,13 @@ export const Open: Story = {
 		),
 	],
 }
+
+export const Dark: Story = {
+	parameters: { themes: { themeOverride: 'dark' } },
+}
+
+export const DarkOpen: Story = {
+	...Open,
+	args: { defaultOpen: true, defaultValue: 'br' },
+	parameters: { themes: { themeOverride: 'dark' } },
+}

@@ -38,3 +38,18 @@ export const Complete: Story = {
 export const ErrorState: Story = {
 	args: { state: 'error' },
 }
+
+export const DarkProgress: Story = {
+	args: { state: 'progress' },
+	parameters: { themes: { themeOverride: 'dark' } },
+}
+
+export const DarkComplete: Story = {
+	args: { state: 'complete' },
+	parameters: { themes: { themeOverride: 'dark' } },
+}
+
+export const DarkError: Story = {
+	args: { state: 'error' },
+	parameters: { themes: { themeOverride: 'dark' } },
+}

@@ -32,3 +32,12 @@ export const WithValue: Story = {
 export const Disabled: Story = {
 	args: { disabled: true, defaultValue: 'Read only content' },
 }
+
+export const Dark: Story = {
+	parameters: { themes: { themeOverride: 'dark' } },
+}
+
+export const DarkWithValue: Story = {
+	...WithValue,
+	parameters: { themes: { themeOverride: 'dark' } },
+}

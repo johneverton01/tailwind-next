@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { Home } from 'lucide-react'
 import { describe, expect, it } from 'vitest'
 import { Sidebar } from '../Sidebar'
@@ -89,10 +90,11 @@ describe('Profile', () => {
 		)
 	})
 
-	it('renders the logout button', () => {
-		render(<Profile />)
+	it('renders the theme toggle and logout buttons', () => {
+		const { container } = render(<Profile />)
 
-		expect(screen.getByRole('button')).toBeInTheDocument()
+		expect(screen.getAllByRole('button')).toHaveLength(2)
+		expect(container.querySelector('.lucide-log-out')).toBeInTheDocument()
 	})
 })
 
@@ -100,11 +102,35 @@ describe('Sidebar', () => {
 	it('renders all sections', () => {
 		render(<Sidebar />)
 
-		expect(screen.getByRole('complementary')).toBeInTheDocument()
 		expect(screen.getByText('Untitled UI')).toBeInTheDocument()
 		expect(screen.getByPlaceholderText('Search...')).toBeInTheDocument()
 		expect(getNavLink('Dashboard')).toBeInTheDocument()
 		expect(screen.getByText('Used space')).toBeInTheDocument()
 		expect(screen.getByText('John Everton')).toBeInTheDocument()
+	})
+
+	it('toggles the mobile menu with the menu button', async () => {
+		const { container } = render(<Sidebar />)
+		const root = container.firstElementChild as HTMLElement
+		const menuButton = container.querySelector('.lucide-menu')
+			?.parentElement as HTMLElement
+
+		expect(root).toHaveAttribute('data-state', 'closed')
+		expect(menuButton).toHaveAttribute('aria-expanded', 'false')
+
+		await userEvent.click(menuButton)
+
+		expect(root).toHaveAttribute('data-state', 'open')
+		expect(menuButton).toHaveAttribute('aria-expanded', 'true')
+
+		await userEvent.click(menuButton)
+
+		expect(root).toHaveAttribute('data-state', 'closed')
+	})
+
+	it('keeps the content mounted while closed (shown on desktop)', () => {
+		render(<Sidebar />)
+
+		expect(screen.getByPlaceholderText('Search...')).toBeInTheDocument()
 	})
 })

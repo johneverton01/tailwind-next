@@ -1,5 +1,6 @@
 import { LogOut } from 'lucide-react'
 import { Button } from '../Button'
+import { ThemeToggle } from '../ThemeToggle'
 
 export function Profile() {
 	return (
@@ -17,9 +18,12 @@ export function Profile() {
 					johneverton44@gmail.com
 				</span>
 			</div>
+			<div className='flex flex-col gap-2'>
+			<ThemeToggle />
 			<Button type='button' variant='ghost'>
 				<LogOut className='h-5 w-5 text-zinc-500' />
 			</Button>
+			</div>
 		</div>
 	)
 }

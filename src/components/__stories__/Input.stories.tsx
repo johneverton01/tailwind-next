@@ -57,3 +57,8 @@ export const Email: Story = {
 		</Input.Root>
 	),
 }
+
+export const Dark: Story = {
+	...WithPrefix,
+	parameters: { themes: { themeOverride: 'dark' } },
+}

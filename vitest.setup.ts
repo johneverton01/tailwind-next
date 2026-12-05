@@ -17,4 +17,16 @@ if (typeof window !== 'undefined') {
 		disconnect() {}
 	}
 	URL.createObjectURL ??= () => 'blob:mock-url'
+	// Used by next-themes
+	window.matchMedia ??= (query: string) =>
+		({
+			matches: false,
+			media: query,
+			onchange: null,
+			addListener: () => {},
+			removeListener: () => {},
+			addEventListener: () => {},
+			removeEventListener: () => {},
+			dispatchEvent: () => false,
+		}) as MediaQueryList
 }

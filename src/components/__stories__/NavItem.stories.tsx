@@ -36,3 +36,7 @@ export const Default: Story = {}
 export const Dashboard: Story = {
 	args: { title: 'Dashboard', icon: BarChart },
 }
+
+export const Dark: Story = {
+	parameters: { themes: { themeOverride: 'dark' } },
+}

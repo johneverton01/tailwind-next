@@ -46,3 +46,13 @@ export const WithImagePreview: Story = {
 		</FileInput.Root>
 	),
 }
+
+export const Dark: Story = {
+	...Default,
+	parameters: { themes: { themeOverride: 'dark' } },
+}
+
+export const DarkWithImagePreview: Story = {
+	...WithImagePreview,
+	parameters: { themes: { themeOverride: 'dark' } },
+}
